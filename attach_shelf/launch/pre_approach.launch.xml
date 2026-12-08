@@ -1,0 +1,24 @@
+<launch>
+
+  <arg name="obstacle" default="0.5"/>
+  <arg name="degrees" default="-90"/>
+  
+  <!-- Pre-approach node -->
+  <node pkg="attach_shelf"
+        exec="pre_approach"
+        name="pre_approach"
+        output="screen">
+
+    <param name="obstacle" value="$(var obstacle)"/>
+    <param name="degrees" value="$(var degrees)"/>
+
+  </node>
+
+  <!-- RViz -->
+  <node pkg="rviz2"
+        exec="rviz2"
+        name="rviz2"
+        args="-d $(find-pkg-share attach_shelf)/config/pre_approach.rviz"
+        output="screen"/>
+
+</launch>
