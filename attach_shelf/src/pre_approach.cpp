@@ -175,7 +175,7 @@ private:
                 }
                 else
                 {
-                    publish_velocity(0.15, 0.0);
+                    publish_velocity(0.5, 0.0);
                 }
 
                 break;
